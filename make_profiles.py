@@ -919,7 +919,16 @@ def _make_pdf(rows, headers, sections, font, bold, out, cfg, progress=None):
         except ImportError:
             raise RuntimeError("تشفير الـ PDF يحتاج:  pip install cryptography")
     pdf.add_page()
-    pdf.insert_toc_placeholder(render_index, pages=index_pages_needed(len(rows), pdf.h))
+    idx_start = pdf.page_no()
+    idx_pages = index_pages_needed(len(rows), pdf.h)
+    pdf.insert_toc_placeholder(render_index, pages=idx_pages)
+    # fpdf2 < 2.9: insert_toc_placeholder()'s page break is a no-op while
+    # auto_page_break is off (ProfilePDF disables it), so the first worker
+    # would be drawn on top of the index page and the index itself lost.
+    # Advance to the first page after the placeholder if the break did not
+    # happen (a no-op on newer fpdf2, which already moved past it).
+    while pdf.page_no() < idx_start + idx_pages:
+        pdf.add_page()
     pdf.index_link = pdf.add_link(page=1)
     pdf.summary_used = False
     if cfg.get("summary"):

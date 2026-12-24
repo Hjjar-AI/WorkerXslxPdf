@@ -33,6 +33,9 @@ def test_pdf_has_index_bookmarks_and_links(staff, tmp_path):
     r = pypdf.PdfReader(str(out))
     assert len(r.outline) == 7
     assert len(r.pages[0].get("/Annots", [])) >= 7                    # index links
+    assert len(r.pages) >= 1 + 7                                      # index + >=1 page/worker
+    assert "فهرس" in (r.pages[0].extract_text() or "")                # page 1 is the index itself
+                                                                  # (regression: old fpdf2 drew worker 1 over it)
 
 
 def test_split_filter_sort(staff, tmp_path):
