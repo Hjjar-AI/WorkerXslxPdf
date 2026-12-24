@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# PyInstaller
+build/
+dist/
+*.spec
+# your own settings and generated files
+settings.json
+recent.json
+*_check.txt
+*_profiles.pdf
+*_profiles_*.pdf
+# NEVER commit staff data
+*.xlsx
+*.xlsm
+*.xls
+*.csv
+*.tsv
+!tests/**/*.csv

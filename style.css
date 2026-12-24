@@ -1,0 +1,84 @@
+/* =====================================================================
+   style.css - تصميم ملف الـ PDF / PDF design file
+   ---------------------------------------------------------------------
+   ملاحظات مهمة / IMPORTANT NOTES
+   1. هذا جزء مبسّط من CSS وليس متصفحاً: تعمل فقط المحددات (selectors)
+      والخصائص المكتوبة في هذا الملف. إضافة محدد جديد لا يؤثر على شيء.
+      This is a small CSS subset, not a browser: only the selectors and
+      properties already listed here have an effect.
+   2. المحدد يُطابَق بنصه الكامل ولا يوجد توريث بين المحددات
+      (مثلاً .value.empty لا يرث من .value). إذا تكرر المحدد فآخر قاعدة تفوز.
+      A selector matches by its exact text; there is no inheritance between
+      selectors (.value.empty does not inherit from .value). If a selector is
+      repeated, the last rule wins.
+   3. أي قاعدة أو خاصية تحذفها تعود إلى القيمة الافتراضية المدمجة في البرنامج.
+      To restore the original design delete this file: it is recreated on
+      the next run. Anything you remove falls back to the built-in default.
+   4. الألوان: #rgb  #rrggbb  rgb(r,g,b)  أسماء مثل white/black/red  أو
+      var(--name) لاستخدام متغير من :root.  Colors: hex, rgb(), a few names,
+      or var(--name) for a variable defined in :root.
+   5. الأطوال (height, margin, gap, row-height): mm  cm  pt  px  in
+      (الرقم بلا وحدة = mm).  حجم الخط font-size: pt أو px (بلا وحدة = pt).
+      Lengths: mm cm pt px in (bare number = mm). font-size: pt or px
+      (bare number = pt).
+   6. النص content يُكتب بين علامتي تنصيص: content: "نص".
+   7. margin في @page بالترتيب: أعلى  يمين  أسفل  يسار.
+      @page margin order: top right bottom left.
+   8. عدد الأعمدة columns: داخل ملف العامل 1-6، وفي الفهرس 1-6.
+      Columns: 1-6 for both the profile and the index.
+   9. الخط: font-family: "Tajawal" أو "Arial" أو "Tahoma" أو "Segoe UI" أو مسار .ttf.
+      Font: "Tajawal" (bundled in the fonts folder), "Arial", "Tahoma", "Segoe UI" or a .ttf path.
+  10. استخدم ملف تصميم آخر بدون تغيير هذا الملف:
+      python make_profiles.py file.xlsx --css my_design.css
+   ===================================================================== */
+
+/* ===== ألوان عامة / Global colors ===== */
+:root {
+  --primary: #1f4e79;   /* الأزرق الرئيسي */
+  --light:   #eaf1f8;   /* خلفية العناوين والصفوف المتناوبة */
+  --grey:    #6e6e6e;   /* لون أسماء الحقول */
+  --line:    #c8d2dc;   /* خطوط الفصل */
+  --text:    #000000;   /* لون القيم */
+  --muted:   #aaaaaa;   /* لون الحقول الفارغة */
+}
+
+/* ===== الصفحة / Page: margin = top right bottom left ===== */
+@page { margin: 8mm 6mm 9mm 6mm; }
+
+/* ===== الخط / Font =====
+   "Tajawal" (مرفق في مجلد fonts - يظهر نفسه على كل جهاز) | "Arial" | "Tahoma" | "Segoe UI"
+   | مسار ملف خط .ttf  | فارغ = اختيار تلقائي.   font-family-bold اختياري (مسار الخط العريض). */
+body { font-family: "Tajawal"; font-family-bold: ""; }
+
+/* ===== صفحة العامل / Worker profile ===== */
+.profile { columns: 4; column-gap: 3mm; section-gap: 1.5mm; }
+
+.header { background: var(--primary); color: #ffffff; height: 13.5mm; font-size: 16pt; }
+.header .subtitle { color: #ffffff; font-size: 9.5pt; }
+.back-button { background: #ffffff; color: var(--primary); font-size: 9.5pt;
+               content: "العودة إلى الفهرس"; }
+
+.section-title { background: var(--light); color: var(--primary); font-size: 16pt; height: 8.5mm; }
+
+.label { color: var(--grey); font-size: 12.5pt; }
+.value { color: var(--text); font-size: 18pt; }
+.value.empty { color: var(--muted); content: "—"; }
+.field { border-color: var(--line); }
+.footer { color: var(--grey); font-size: 8pt; }
+
+/* ===== صفحة الملخص / Summary page ===== */
+.summary-title { color: var(--primary); font-size: 22pt; content: "ملخص العاملين"; }
+.summary-block-title { color: var(--primary); background: var(--light); font-size: 13pt; }
+.summary-text { color: var(--text); font-size: 10.5pt; }
+.summary-bar { background: var(--primary); }
+.missing { color: #b00020; font-size: 10pt; content: "حقول مطلوبة ناقصة:"; }
+
+/* ===== الفهرس / Index ===== */
+.index { columns: 3; column-gap: 3mm; row-height: 11mm; }
+.index-title { color: var(--primary); font-size: 24pt; content: "فهرس العاملين"; }
+.index-subtitle { color: var(--grey); font-size: 11pt; }
+.index-rule { border-color: var(--primary); }
+.index-row.alt { background: var(--light); }
+.index-number { color: var(--grey); font-size: 11pt; }
+.index-name { color: var(--primary); font-size: 13pt; }
+.index-job { color: #464646; font-size: 9pt; }
