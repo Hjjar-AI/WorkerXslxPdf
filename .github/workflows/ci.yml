@@ -6,21 +6,16 @@ on:
 
 jobs:
   test:
-    # Custom runner per matrix leg: ubuntu-latest is now Ubuntu 26.04, which
-    # has no CPython 3.8 build in actions/setup-python (26.04 starts at 3.10).
-    # Ubuntu 24.04 still ships a 3.8 build, so only the 3.8 leg is pinned there.
-    # (ubuntu-22.04 was avoided: deprecated 2026-09-17, removed 2027-04-17.)
-    runs-on: ${{ matrix.os }}
+    # Python 3.8 lives in its own workflow (ci-py38.yml): ubuntu-latest is now
+    # Ubuntu 26.04, which has no CPython 3.8 build in actions/setup-python, so
+    # the 3.8 leg needs the older ubuntu-24.04 runner image. Keeping it separate
+    # leaves this workflow entirely on ubuntu-latest. No local/self-hosted
+    # runner is used anywhere — every job runs on a GitHub-hosted runner.
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - python-version: "3.8"
-            os: ubuntu-24.04
-          - python-version: "3.10"
-            os: ubuntu-latest
-          - python-version: "3.12"
-            os: ubuntu-latest
+        python-version: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
