@@ -22,7 +22,8 @@ xcopy /E /I /Y dist\WorkerProfilesCLI\* dist\WorkerProfiles\ >nul
 REM the font + design next to the exe (style.css is also recreated automatically if missing)
 xcopy /E /I /Y fonts dist\WorkerProfiles\fonts >nul
 copy /Y style.css dist\WorkerProfiles\ >nul
-copy /Y settings.json dist\WorkerProfiles\ >nul
+REM settings.json only exists after the window has run once (it is not committed), so copy it only if present
+if exist settings.json copy /Y settings.json dist\WorkerProfiles\ >nul
 
 echo.
 echo Done:  dist\WorkerProfiles\WorkerProfiles.exe
