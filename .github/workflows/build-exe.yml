@@ -1,10 +1,9 @@
 name: build-windows-exe
 
-# Run it from the "Actions" tab (Run workflow), or push a tag such as v1.0.0
+# Manual only: nothing triggers automatically (pushing a tag such as v1.0.0
+# no longer starts a build). Run it from the "Actions" tab (Run workflow).
 on:
   workflow_dispatch:
-  push:
-    tags: ["v*"]
 
 jobs:
   build:
