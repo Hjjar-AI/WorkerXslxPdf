@@ -1,0 +1,28 @@
+name: build-windows-exe
+
+# Run it from the "Actions" tab (Run workflow), or push a tag such as v1.0.0
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fonts
+        run: python download_fonts.py
+      - name: Build (build_exe.bat)
+        shell: cmd
+        run: build_exe.bat
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path dist\WorkerProfiles -DestinationPath WorkerProfiles-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WorkerProfiles-windows
+          path: WorkerProfiles-windows.zip
